@@ -1,0 +1,93 @@
+#include <iostream>     // Mengizinkan program memakai cout & cin untuk menampilkan dan menerima input
+using namespace std;    // Agar tidak perlu menulis std:: di setiap pemanggilan fungsi I/O
+
+// Fungsi garis() dipakai untuk menampilkan garis pemisah agar tampilan menu lebih rapi
+void garis() {
+    cout << "==========================================\n";  // Mencetak garis pemisah
+}
+
+// Fungsi untuk menghitung & menampilkan luas persegi empat
+// Parameter sisi: nilai panjang sisi yang dimasukkan user
+void HitungLuasPersegiEmpat(double sisi) {
+    double luas = sisi * sisi;     // Menghitung luas persegi: sisi × sisi
+    cout << "Masukkan panjang sisi: " << sisi << " cm" << endl;  // Menampilkan ulang input user
+    cout << "Luas Persegi Empat adalah: " << luas << " cm²" << endl;  // Menampilkan hasil perhitungan
+}
+
+// Fungsi untuk menghitung dan menampilkan luas segitiga
+// alas & tinggi berasal dari input user
+void HitungLuasSegiTiga(double alas, double tinggi) {
+    double luas = 0.5 * alas * tinggi;    // Menghitung luas segitiga: 1/2 × alas × tinggi
+    cout << "Masukkan alas: " << alas << " cm" << endl;          // Menampilkan ulang input alas
+    cout << "Masukkan tinggi: " << tinggi << " cm" << endl;      // Menampilkan ulang input tinggi
+    cout << "Luas Segitiga adalah: " << luas << " cm²" << endl;  // Menampilkan hasil perhitungan
+}
+
+// Fungsi untuk menghitung dan menampilkan luas lingkaran
+// jarijari berasal dari input user
+void HitungLuasLingkaran(double jarijari) {
+    const double phi = 3.14;                      // Menyimpan nilai pi untuk perhitungan lingkaran
+    double luas = phi * jarijari * jarijari;      // Rumus lingkaran: π × r × r
+    cout << "Masukkan jari-jari: " << jarijari << " cm" << endl; // Menampilkan ulang input user
+    cout << "Luas Lingkaran adalah: " << luas << " cm²" << endl; // Menampilkan hasil perhitungan
+}
+
+int main() {
+    int menu;     // Variabel untuk menyimpan pilihan menu yang dimasukkan user
+
+    // do–while digunakan agar menu terus tampil sampai user memilih keluar (pilihan 4)
+    do {
+        garis();  // Menampilkan garis pemisah agar tampilan lebih rapi
+        cout << " MENU PROGRAM HITUNG LUAS BANGUN " << endl;  // Judul menu
+        garis();  // Garis pemisah bawah
+
+        // Menampilkan daftar pilihan bangun datar
+        cout << "Pilih bangun datar yang ingin dihitung luasnya: " << endl;
+        cout << "1. Hitung Luas Persegi Empat" << endl;   // Menu untuk persegi
+        cout << "2. Hitung Luas Segitiga" << endl;        // Menu untuk segitiga
+        cout << "3. Hitung Luas Lingkaran" << endl;       // Menu untuk lingkaran
+        cout << "4. Keluar" << endl;                      // Keluar dari program
+        garis();                                          // Garis pemisah menu
+
+        cout << "Masukkan pilihan Anda (1-4): ";  // Meminta input menu dari user
+        cin >> menu;                               // Menyimpan input user ke variabel menu
+
+        // switch digunakan untuk mengeksekusi menu yang dipilih user
+        switch (menu) {
+            case 1: {   // Jika user memilih menghitung luas persegi
+                double sisi;     // Variabel untuk menyimpan input sisi persegi
+                cout << "Masukkan panjang sisi: ";  // Meminta input sisi
+                cin >> sisi;                        // Menyimpan input user
+                HitungLuasPersegiEmpat(sisi);       // Memanggil fungsi perhitungan persegi
+                break;                              // Mengakhiri case 1
+            }
+            case 2: {   // Jika user memilih menghitung luas segitiga
+                double alas, tinggi;  // Variabel alas dan tinggi segitiga
+                cout << "Masukkan alas: ";    // Meminta input alas
+                cin >> alas;
+                cout << "Masukkan tinggi: ";  // Meminta input tinggi
+                cin >> tinggi;
+                HitungLuasSegiTiga(alas, tinggi);  // Memanggil fungsi segitiga
+                break;                             // Mengakhiri case 2
+            }
+            case 3: {   // Jika user memilih menghitung luas lingkaran
+                double jarijari;     // Variabel jari-jari lingkaran
+                cout << "Masukkan jari-jari: ";  // Meminta input jari-jari
+                cin >> jarijari;
+                HitungLuasLingkaran(jarijari);   // Memanggil fungsi lingkaran
+                break;                           // Mengakhiri case 3
+            }
+            case 4:     // Jika user memilih keluar dari program
+                cout << "Terima kasih telah menggunakan program ini!" << endl;
+                break;
+
+            default:    // Jika user memasukkan angka selain 1-4
+                cout << "Pilihan tidak valid. Silakan coba lagi." << endl;
+        }
+
+        cout << endl;   // Baris kosong agar tampilan menu tidak dempet
+
+    } while (menu != 4);   // Perulangan berhenti hanya jika menu = 4 (keluar)
+
+    return 0;   // Mengakhiri program dengan status normal
+}
